@@ -5,6 +5,7 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -74,9 +75,9 @@ Item {
   property string applyStatus: ""
   property string applyError: ""
 
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color border: Color.menu.border
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color border: Commons.Color.menu.border
   property var borderSpec: Border.surfaceSpec("menu", "border", border, Math.max(1, Style.space(2)))
   readonly property int cornerRadius: Style.cornerRadius
   property string fontFamily: Style.font.menuFamily
@@ -586,7 +587,7 @@ Item {
             font.family: root.fontFamily
             font.pixelSize: root.fontSize
             color: root.foreground
-            selectionColor: Style.selectionFillFor(root.foreground, Color.accent)
+            selectionColor: Style.selectionFillFor(root.foreground, Commons.Color.accent)
             selectedTextColor: root.foreground
             placeholderText: "Scratchpad…"
             placeholderTextColor: Qt.darker(root.foreground, 1.6)
@@ -851,7 +852,7 @@ Item {
                 textFormat: Text.PlainText
                 visible: root.recordError !== ""
                 text: root.recordError
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.bodySmall
                 wrapMode: Text.Wrap
@@ -890,7 +891,7 @@ Item {
                 textFormat: Text.PlainText
                 visible: root.applyStatus === "error"
                 text: "Failed: " + root.applyError
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.bodySmall
                 wrapMode: Text.Wrap
